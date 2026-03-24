@@ -149,6 +149,33 @@ After starting the container:
 - API: `http://localhost:8080`
 - Swagger: `http://localhost:8080/swagger`
 
+## Docker quick commands
+
+### Run the Docker image in detached mode on port 8080
+
+```bash
+docker run -d --name mongoapi-test -p 8080:8080 mongoapi:latest
+```
+
+### Stop the container
+
+```bash
+docker stop mongoapi-test
+```
+
+### Check container logs
+
+```bash
+docker logs -f mongoapi-test
+```
+
+### Stop container and prune unused volumes
+
+```bash
+docker stop mongoapi-test
+docker volume prune -f
+```
+
 ## Notes for production
 
 - Do not store real secrets in `appsettings.json`.
