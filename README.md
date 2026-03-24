@@ -132,18 +132,6 @@ docker build -t mongoapi:latest .
 
 ### Run container (host port 8080 -> container port 8080)
 
-```bash
-docker run --name mongoapi \
-  -p 8080:8080 \
-  -e ASPNETCORE_ENVIRONMENT=Production \
-  -e MongoDb__ConnectionString="your-mongodb-connection-string" \
-  -e MongoDb__DatabaseName="minimal_jwt_api" \
-  -e Jwt__Key="replace-with-strong-secret-key" \
-  -e Jwt__Issuer="MinimalJwtMongoApi" \
-  -e Jwt__Audience="MinimalJwtMongoApiUsers" \
-  mongoapi:latest
-```
-
 After starting the container:
 
 - API: `http://localhost:8080`
@@ -154,7 +142,7 @@ After starting the container:
 ### Run the Docker image in detached mode on port 8080
 
 ```bash
-docker run -d --name mongoapi-test -p 8080:8080 mongoapi:latest
+docker run --rm -p -d 8080:8080 mongoapi
 ```
 
 ### Stop the container
