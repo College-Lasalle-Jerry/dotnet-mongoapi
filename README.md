@@ -142,7 +142,7 @@ After starting the container:
 ### Run the Docker image in detached mode on port 8080
 
 ```bash
-docker run --rm -p -d 8080:8080 mongoapi
+docker run --rm -d -p 8080:8080 mongoapi
 ```
 
 ### Stop the container
